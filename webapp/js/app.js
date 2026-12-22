@@ -59,7 +59,28 @@ function getInitData() {
 
 // ========== API ==========
 
+/**
+ * Chiama un endpoint di Telegram Serverless ("/rates/history" →
+ * rates_history): init data e indirizzo li gestisce telegram-web-app.js.
+ */
+function callServerless(endpoint, params) {
+  const name = endpoint.slice(1).replace('/', '_');
+  return new Promise((resolve, reject) => {
+    tg.Serverless.call(name, params, (err, result) => {
+      if (err) {
+        reject(new Error(err.message || 'Errore del server'));
+      } else {
+        resolve(result);
+      }
+    });
+  });
+}
+
 async function fetchAPI(endpoint, params = {}) {
+  if (window.location.hostname.endsWith('.tgcloud.ai') && tg?.Serverless) {
+    return callServerless(endpoint, params);
+  }
+
   const url = new URL(CONFIG.apiBaseUrl + endpoint, window.location.origin);
 
   // Aggiungi query params

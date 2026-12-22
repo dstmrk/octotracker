@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.tgcloud/
+# Esportazioni con dati degli utenti: mai nel repository
+*.db
+export*.json
+backup*.json

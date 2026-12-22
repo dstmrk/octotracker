@@ -7,15 +7,6 @@
 [![Lint](https://github.com/dstmrk/octotracker/actions/workflows/lint.yml/badge.svg)](https://github.com/dstmrk/octotracker/actions/workflows/lint.yml)
 [![Docker Build](https://github.com/dstmrk/octotracker/actions/workflows/docker.yml/badge.svg)](https://github.com/dstmrk/octotracker/actions/workflows/docker.yml)
 
-[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=dstmrk_octotracker&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=dstmrk_octotracker)
-[![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=dstmrk_octotracker&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=dstmrk_octotracker)
-[![Vulnerabilities](https://sonarcloud.io/api/project_badges/measure?project=dstmrk_octotracker&metric=vulnerabilities)](https://sonarcloud.io/summary/new_code?id=dstmrk_octotracker)
-[![Bugs](https://sonarcloud.io/api/project_badges/measure?project=dstmrk_octotracker&metric=bugs)](https://sonarcloud.io/summary/new_code?id=dstmrk_octotracker)
-[![Code Smells](https://sonarcloud.io/api/project_badges/measure?project=dstmrk_octotracker&metric=code_smells)](https://sonarcloud.io/summary/new_code?id=dstmrk_octotracker)
-[![Duplicated Lines (%)](https://sonarcloud.io/api/project_badges/measure?project=dstmrk_octotracker&metric=duplicated_lines_density)](https://sonarcloud.io/summary/new_code?id=dstmrk_octotracker)
-[![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=dstmrk_octotracker&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=dstmrk_octotracker)
-[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=dstmrk_octotracker&metric=coverage)](https://sonarcloud.io/summary/new_code?id=dstmrk_octotracker)
-
 Bot Telegram che monitora le tariffe Octopus Energy e ti avvisa quando ci sono offerte più convenienti.
 
 ## 🎯 Funzionalità
@@ -36,6 +27,17 @@ Bot Telegram che monitora le tariffe Octopus Energy e ti avvisa quando ci sono o
 - **Persistenza dati** tramite Docker volumes
 - **Scheduler ottimizzato**: task indipendenti che dormono 24 ore tra esecuzioni
 - **Resiliente**: error handler per gestire timeout di rete senza crashare
+
+## ☁️ Dove gira
+
+Dalla 6.0 il bot gira su [Telegram Serverless](https://core.telegram.org/bots/serverless):
+codice, database, scheduler e Mini App stanno sui server di Telegram e non serve
+una macchina propria. Il codice, la guida alla pubblicazione e quella per
+passare dalla versione Docker sono in [`serverless/`](serverless/README.md).
+
+La versione Go in Docker descritta qui sotto funziona ancora. Un bot può usare
+solo una delle due alla volta, perché Telegram consegna gli update a un solo
+webhook.
 
 ## 🚀 Setup con Docker
 
@@ -405,8 +407,8 @@ cambia per sbaglio fa fallire i test.
 #### GitHub Actions
 
 Ad ogni PR girano gofmt, go vet, staticcheck, govulncheck, `go test -race`
-con coverage minima dell'80%, SonarCloud e la build Docker multi-arch
-(immagine sotto i 30 MB).
+con coverage minima dell'80%, i test del bot serverless (coverage minima 90%) e
+la build Docker multi-arch (immagine sotto i 30 MB).
 
 ## 🐳 Installazione Docker
 
@@ -434,7 +436,8 @@ docker compose version
 
 - `cmd/octotracker/` - Binario con i sottocomandi (`serve`, `check`, `scrape`, `backfill`, ...)
 - `internal/` - Package Go (bot, scheduler, database, scraper ARERA, checker, Mini App API)
-- `webapp/` - Mini App Telegram, inclusa nel binario
+- `webapp/` - Mini App Telegram, inclusa nel binario e pubblicata anche con il bot serverless
+- `serverless/` - Bot per Telegram Serverless (JavaScript)
 - `docker-compose.yml` - Orchestrazione Docker
 - `Dockerfile` - Build immagine Docker (distroless, multi-arch)
 - `go.mod` - Dipendenze Go
@@ -449,7 +452,7 @@ docker compose version
 - **Automazione**: aggiornamento tariffe ore 11:00, controllo ore 12:00 (configurabile)
 - **Confronti**: Solo tariffe dello stesso tipo e fascia (nessun cross-type)
 - **Utenti**: può avere solo luce, oppure luce + gas
-- **Privacy**: dati salvati localmente
+- **Privacy**: con Docker i dati restano sulla tua macchina; con Telegram Serverless stanno nel database del bot sui server di Telegram
 - **Unità**: costi commercializzazione in €/anno
 - **Timeout**: 30 secondi per operazioni HTTP
 - **Resilienza**: error handler gestisce timeout di rete

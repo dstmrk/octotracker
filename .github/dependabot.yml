@@ -30,6 +30,23 @@ updates:
       prefix: "deps"
       include: "scope"
 
+  # CLI di Telegram Serverless
+  - package-ecosystem: "npm"
+    directory: "/serverless"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "Europe/Rome"
+    open-pull-requests-limit: 3
+    reviewers:
+      - "dstmrk"
+    labels:
+      - "dependencies"
+    commit-message:
+      prefix: "deps"
+      include: "scope"
+
   # Aggiornamenti per le immagini base del Dockerfile
   - package-ecosystem: "docker"
     directory: "/"
