@@ -131,7 +131,8 @@ API (porta 8444, header `X-Telegram-Init-Data` obbligatorio):
 ## CI/CD
 
 `.github/workflows/ci.yml`: gofmt, vet, staticcheck, govulncheck,
-`go test -race` con gate di coverage, SonarCloud, build Docker multi-arch.
+`go test -race` con gate di coverage, test e coverage di `serverless/`, build
+Docker multi-arch.
 `release-docker.yml`: una release pubblicata (tag `vX.Y.Z`) pubblica
 l'immagine su GHCR; `release-serverless.yml`, sullo stesso evento, pubblica il
 bot su Telegram Serverless (secret `TGCLOUD_TOKEN`). Un merge su `main` non

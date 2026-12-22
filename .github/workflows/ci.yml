@@ -25,13 +25,11 @@ env:
 
 jobs:
   go:
-    name: Test, lint, coverage (Go e serverless)
+    name: Go (lint, test, coverage)
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 0 # SonarCloud usa la history git
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: go.mod
@@ -68,24 +66,22 @@ jobs:
             exit 1
           }
 
-      # Nello stesso job perché SonarCloud vuole entrambi i report di coverage.
+  serverless:
+    name: Serverless (test, coverage, build)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: serverless
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "22"
-      - name: Serverless (test, coverage ≥ 90%, build)
-        working-directory: serverless
-        run: |
-          npm ci --ignore-scripts
-          npm run coverage
-          npm run build
-          sed -i 's|^SF:|SF:serverless/|' lcov.info # percorsi dalla radice del repository
-
-      - name: SonarCloud Scan
-        # Le PR di Dependabot non hanno accesso ai secret
-        if: github.actor != 'dependabot[bot]'
-        uses: SonarSource/sonarqube-scan-action@df8fcbf68e4d0aa897a60b23717c13dec6bfe079 # v9.0.0
-        env:
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+      - run: npm ci --ignore-scripts
+      - name: Test e coverage ≥ 90%
+        run: npm run coverage
+      - run: npm run build
 
   docker:
     name: Docker Build

@@ -1,6 +1,5 @@
 node_modules/
 dist/
-lcov.info
 .tgcloud/
 # Esportazioni con dati degli utenti: mai nel repository
 *.db
