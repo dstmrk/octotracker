@@ -111,7 +111,7 @@ async function fetchAPI(endpoint, params = {}) {
   } catch (error) {
     clearTimeout(timeoutId);
     if (error.name === 'AbortError') {
-      throw new Error('Timeout: il server non risponde');
+      throw new Error('Timeout: il server non risponde', { cause: error });
     }
     throw error;
   }
@@ -137,10 +137,6 @@ async function fetchRateHistory() {
 
 async function fetchUserRates() {
   return fetchAPI('/user/rates');
-}
-
-async function fetchCurrentRates() {
-  return fetchAPI('/rates/current');
 }
 
 // ========== Chart ==========
@@ -230,7 +226,7 @@ function createChartConfig(tooltipUnit, yAxisDecimals = 3) {
               size: 9,
               family: "'Inter', sans-serif",
             },
-            callback: function (value, index) {
+            callback: function (value) {
               const label = this.getLabelForValue(value);
               const date = new Date(label);
               return date.toLocaleDateString('it-IT', {
@@ -544,7 +540,7 @@ async function initializeFromUserRates() {
       // Aggiorna UI per riflettere lo stato iniziale
       updateInitialUI();
     }
-  } catch (error) {
+  } catch {
     // Errore non critico, procede con valori default
   }
 
