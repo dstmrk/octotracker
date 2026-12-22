@@ -25,6 +25,7 @@ Serve Node 22.13 o successivo.
 ```bash
 npm ci
 npm test
+npm run lint       # ESLint, anche su ../webapp/js
 npm run coverage   # come in CI: righe coperte ≥ 90%
 ```
 

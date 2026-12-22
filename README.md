@@ -3,9 +3,7 @@
 <img height="256" width="256" src="https://github.com/user-attachments/assets/95261ce6-a06e-4b3e-b980-009069568753" alt="octotracker"/>
 
 [![MIT License](https://img.shields.io/badge/License-MIT-green.svg)](https://choosealicense.com/licenses/mit/)
-[![Unit Tests](https://github.com/dstmrk/octotracker/actions/workflows/unit-test.yml/badge.svg)](https://github.com/dstmrk/octotracker/actions/workflows/unit-test.yml)
-[![Lint](https://github.com/dstmrk/octotracker/actions/workflows/lint.yml/badge.svg)](https://github.com/dstmrk/octotracker/actions/workflows/lint.yml)
-[![Docker Build](https://github.com/dstmrk/octotracker/actions/workflows/docker.yml/badge.svg)](https://github.com/dstmrk/octotracker/actions/workflows/docker.yml)
+[![CI](https://github.com/dstmrk/octotracker/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/dstmrk/octotracker/actions/workflows/ci.yml)
 
 Bot Telegram che monitora le tariffe Octopus Energy e ti avvisa quando ci sono offerte più convenienti.
 
@@ -407,8 +405,8 @@ cambia per sbaglio fa fallire i test.
 #### GitHub Actions
 
 Ad ogni PR girano gofmt, go vet, staticcheck, govulncheck, `go test -race`
-con coverage minima dell'80%, i test del bot serverless (coverage minima 90%) e
-la build Docker multi-arch (immagine sotto i 30 MB).
+con coverage minima dell'80%, ESLint e i test del bot serverless (coverage
+minima 90%) e la build Docker multi-arch (immagine sotto i 30 MB).
 
 ## 🐳 Installazione Docker
 

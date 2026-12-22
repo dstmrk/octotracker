@@ -16,7 +16,9 @@ fatta anche in Go. Istruzioni, vincoli del runtime e passaggio:
 `serverless/README.md`.
 
 ```bash
-cd serverless && npm ci && npm run coverage   # gate CI: righe ≥ 90%
+cd serverless && npm ci
+npm run lint       # ESLint, anche su webapp/js
+npm run coverage   # gate CI: righe ≥ 90%
 ```
 
 ## Stack e comandi
@@ -131,8 +133,8 @@ API (porta 8444, header `X-Telegram-Init-Data` obbligatorio):
 ## CI/CD
 
 `.github/workflows/ci.yml`: gofmt, vet, staticcheck, govulncheck,
-`go test -race` con gate di coverage, test e coverage di `serverless/`, build
-Docker multi-arch.
+`go test -race` con gate di coverage, lint, test e coverage di
+`serverless/`, build Docker multi-arch.
 `release-docker.yml`: una release pubblicata (tag `vX.Y.Z`) pubblica
 l'immagine su GHCR; `release-serverless.yml`, sullo stesso evento, pubblica il
 bot su Telegram Serverless (secret `TGCLOUD_TOKEN`). Un merge su `main` non

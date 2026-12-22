@@ -4,15 +4,20 @@
   "private": true,
   "description": "OctoTracker su Telegram Serverless",
   "type": "module",
-  "engines": { "node": ">=22.13" },
+  "engines": {
+    "node": ">=22.13"
+  },
   "scripts": {
     "build": "node scripts/build-webapp.mjs",
+    "lint": "cd .. && eslint -c serverless/eslint.config.js serverless webapp/js",
     "test": "node --test test/*.test.js",
     "coverage": "node --test --experimental-test-coverage --test-coverage-include='tgcloud/**' --test-coverage-lines=90 test/*.test.js",
     "deploy": "npm run build && tgcloud fetch && tgcloud push && tgcloud migrate --safe && tgcloud webhook sync"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@tgcloud/cli": "0.3.0",
+    "eslint": "^10.17.0",
     "sdk": "file:./test/sdk"
   }
 }
