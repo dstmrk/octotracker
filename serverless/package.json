@@ -1,0 +1,18 @@
+{
+  "name": "octotracker-serverless",
+  "version": "6.0.0",
+  "private": true,
+  "description": "OctoTracker su Telegram Serverless",
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "build": "node scripts/build-webapp.mjs",
+    "test": "node --test test/*.test.js",
+    "coverage": "node --test --experimental-test-coverage --test-coverage-include='tgcloud/**' --test-coverage-lines=90 --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=lcov.info test/*.test.js",
+    "deploy": "npm run build && tgcloud fetch && tgcloud push && tgcloud migrate --safe && tgcloud webhook sync"
+  },
+  "devDependencies": {
+    "@tgcloud/cli": "0.3.0",
+    "sdk": "file:./test/sdk"
+  }
+}

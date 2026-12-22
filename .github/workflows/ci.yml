@@ -25,7 +25,7 @@ env:
 
 jobs:
   go:
-    name: Go (lint, test, coverage)
+    name: Test, lint, coverage (Go e serverless)
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -67,6 +67,18 @@ jobs:
             echo "Coverage sotto il ${MIN_COVERAGE}%"
             exit 1
           }
+
+      # Nello stesso job perché SonarCloud vuole entrambi i report di coverage.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+      - name: Serverless (test, coverage ≥ 90%, build)
+        working-directory: serverless
+        run: |
+          npm ci --ignore-scripts
+          npm run coverage
+          npm run build
+          sed -i 's|^SF:|SF:serverless/|' lcov.info # percorsi dalla radice del repository
 
       - name: SonarCloud Scan
         # Le PR di Dependabot non hanno accesso ai secret

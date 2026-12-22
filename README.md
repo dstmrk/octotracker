@@ -37,6 +37,17 @@ Bot Telegram che monitora le tariffe Octopus Energy e ti avvisa quando ci sono o
 - **Scheduler ottimizzato**: task indipendenti che dormono 24 ore tra esecuzioni
 - **Resiliente**: error handler per gestire timeout di rete senza crashare
 
+## ☁️ Dove gira
+
+Dalla 6.0 il bot gira su [Telegram Serverless](https://core.telegram.org/bots/serverless):
+codice, database, scheduler e Mini App stanno sui server di Telegram e non serve
+una macchina propria. Il codice, la guida alla pubblicazione e quella per
+passare dalla versione Docker sono in [`serverless/`](serverless/README.md).
+
+La versione Go in Docker descritta qui sotto funziona ancora. Un bot può usare
+solo una delle due alla volta, perché Telegram consegna gli update a un solo
+webhook.
+
 ## 🚀 Setup con Docker
 
 ### Requisiti
@@ -434,7 +445,8 @@ docker compose version
 
 - `cmd/octotracker/` - Binario con i sottocomandi (`serve`, `check`, `scrape`, `backfill`, ...)
 - `internal/` - Package Go (bot, scheduler, database, scraper ARERA, checker, Mini App API)
-- `webapp/` - Mini App Telegram, inclusa nel binario
+- `webapp/` - Mini App Telegram, inclusa nel binario e pubblicata anche con il bot serverless
+- `serverless/` - Bot per Telegram Serverless (JavaScript)
 - `docker-compose.yml` - Orchestrazione Docker
 - `Dockerfile` - Build immagine Docker (distroless, multi-arch)
 - `go.mod` - Dipendenze Go
@@ -449,7 +461,7 @@ docker compose version
 - **Automazione**: aggiornamento tariffe ore 11:00, controllo ore 12:00 (configurabile)
 - **Confronti**: Solo tariffe dello stesso tipo e fascia (nessun cross-type)
 - **Utenti**: può avere solo luce, oppure luce + gas
-- **Privacy**: dati salvati localmente
+- **Privacy**: con Docker i dati restano sulla tua macchina; con Telegram Serverless stanno nel database del bot sui server di Telegram
 - **Unità**: costi commercializzazione in €/anno
 - **Timeout**: 30 secondi per operazioni HTTP
 - **Resilienza**: error handler gestisce timeout di rete

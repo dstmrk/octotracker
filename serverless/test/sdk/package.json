@@ -1,0 +1,8 @@
+{
+  "name": "sdk",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Sostituto del modulo sdk del runtime per i test: SQLite, kv e Bot API finti",
+  "exports": { ".": "./index.js", "./db": "./db.js" }
+}

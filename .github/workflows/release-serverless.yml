@@ -1,0 +1,46 @@
+name: Deploy to Telegram Serverless on Release
+
+# Una release pubblicata (tag vX.Y.Z) pubblica il bot su Telegram Serverless.
+# È l'unico workflow che lo fa: un merge su main esegue solo i test.
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-serverless
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy to Telegram Serverless
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: serverless
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - run: npm run build
+      # Il token è disponibile solo in questo passo. `fetch` serve perché il
+      # checkout non ha lo stato dell'ultima pubblicazione; `--safe` applica
+      # solo le modifiche dello schema che non toccano i dati esistenti.
+      - name: Deploy
+        env:
+          TGCLOUD_TOKEN: ${{ secrets.TGCLOUD_TOKEN }}
+        run: |
+          if [ -z "$TGCLOUD_TOKEN" ]; then
+            echo "::warning::Secret TGCLOUD_TOKEN assente: bot serverless non pubblicato"
+            exit 0
+          fi
+          npx tgcloud fetch
+          npx tgcloud push
+          npx tgcloud migrate --safe
+          npx tgcloud webhook sync

@@ -1,0 +1,15 @@
+{
+  "$schema": "./node_modules/@tgcloud/cli/schema/tgcloud.json",
+  // Copia di ../webapp creata da `npm run build`.
+  "static": { "source": "dist" },
+  // Il cron è solo in UTC: ogni job parte alle due ore UTC che possono
+  // corrispondere all'ora italiana voluta (ora solare e legale) e il task
+  // prosegue solo in quella giusta. Le ore sono in tgcloud/lib/schedule.js.
+  "schedules": {
+    "scrape": { "task": "scrape", "cron": "0 9,10 * * *" },
+    "remind": { "task": "remind", "cron": "0 9,10 * * *" },
+    "check": { "task": "check", "cron": "0 10,11 * * *" },
+    // Backup settimanale in chat all'admin: spento finché non lo si vuole.
+    "backup": { "task": "backup", "cron": "30 3 * * MON", "enabled": false }
+  }
+}

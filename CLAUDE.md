@@ -8,6 +8,17 @@ Fino alla 4.x il bot era scritto in Python; dalla 5.0 è in Go. Il
 comportamento verso gli utenti (testi, tastiere, flussi) e il formato del
 database sono rimasti identici: le golden in `testdata/` lo verificano.
 
+**Dalla 6.0 la produzione è `serverless/`** (JavaScript su Telegram
+Serverless). Il codice Go resta finché il passaggio non è concluso: serve per
+tornare indietro e le sue golden sono la specifica dei test JavaScript. Una
+modifica al comportamento va fatta in `serverless/`; se cambia una golden, va
+fatta anche in Go. Istruzioni, vincoli del runtime e passaggio:
+`serverless/README.md`.
+
+```bash
+cd serverless && npm ci && npm run coverage   # gate CI: righe ≥ 90%
+```
+
 ## Stack e comandi
 
 Go (versione in `go.mod`), `CGO_ENABLED=0`. Dipendenze: `gotgbot/v2` (Bot
@@ -52,7 +63,8 @@ conversazioni e comandi · `internal/api` endpoint della Mini App ·
 `internal/formatters`, `internal/dateutil` testi, numeri, date ·
 `internal/tg` filtri e helper Telegram · `internal/testutil` client
 Telegram finto · `webapp/` Mini App (embeddata nel binario) ·
-`static/` landing per Cloudflare Pages.
+`static/` landing per Cloudflare Pages · `serverless/` bot su Telegram
+Serverless (`tgcloud/` codice pubblicato, `scripts/`, `test/`).
 
 ## Regole sempre attive
 
@@ -121,4 +133,6 @@ API (porta 8444, header `X-Telegram-Init-Data` obbligatorio):
 `.github/workflows/ci.yml`: gofmt, vet, staticcheck, govulncheck,
 `go test -race` con gate di coverage, SonarCloud, build Docker multi-arch.
 `release-docker.yml`: una release pubblicata (tag `vX.Y.Z`) pubblica
-l'immagine su GHCR. Non bypassare mai i check.
+l'immagine su GHCR; `release-serverless.yml`, sullo stesso evento, pubblica il
+bot su Telegram Serverless (secret `TGCLOUD_TOKEN`). Un merge su `main` non
+pubblica nulla. Non bypassare mai i check.
